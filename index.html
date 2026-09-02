@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application for Employment - The UPS Store</title>
+  <style>
+    :root {
+      --primary: #0cbfe3; /* UPS Brown */
+      --accent: #ffb500;  /* UPS Gold */
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    .form-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 8px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      border-top: 6px solid var(--primary);
+    }
+
+    header {
+      padding: 2rem;
+      background-color: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-title h1 {
+      color: var(--primary);
+      font-size: 1.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .header-title h2 {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .store-info {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    form {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    legend {
+      font-weight: 600;
+      color: var(--primary);
+      padding: 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background-color: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(53, 28, 21, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .inline-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+      margin-top: 0.25rem;
+    }
+
+    .checkbox-label,
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    .sub-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .sub-card h4 {
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .legal-notice {
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .submit-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.85rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background-color 0.2s;
+    }
+
+    .submit-btn:hover {
+      background-color: #24130e;
+    }
+
+    @media (max-width: 600px) {
+      .store-info {
+        text-align: left;
+      }
+      form {
+        padding: 1rem;
+      }
+      fieldset {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <header>
+    <div class="header-title">
+      <h1>The UPS Store</h1>
+      <h2>Application for Employment</h2>
+    </div>
+    <div class="store-info">
+      <div>7964 Brooklyn Blvd</div>
+      <div>Brooklyn Park, MN 55430</div>
+      <div>Phone: (763) 425-6183 | Fax: (763) 425-6390</div>
+      <div>Reply to: owner1981@theupsstore.com</div>
+    </div>
+  </header>
+
+  <form action="https://formspree.io/f/meaqkzkv" method="POST">
+
+    <!-- Applicant Info -->
+    <fieldset>
+      <legend>Applicant Information</legend>
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="last-name">Last Name *</label>
+          <input type="text" id="last-name" name="lastName" required>
+        </div>
+        <div class="form-group">
+          <label for="first-name">First Name *</label>
+          <input type="text" id="first-name" name="firstName" required>
+        </div>
+        <div class="form-group">
+          <label for="middle-name">Middle Name</label>
+          <input type="text" id="middle-name" name="middleName">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="street-address">Street Address *</label>
+        <input type="text" id="street-address" name="streetAddress" required>
+      </div>
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="city">City *</label>
+          <input type="text" id="city" name="city" required>
+        </div>
+        <div class="form-group">
+          <label for="state">State *</label>
+          <input type="text" id="state" name="state" required>
+        </div>
+        <div class="form-group">
+          <label for="zip">Zip Code *</label>
+          <input type="text" id="zip" name="zip" required>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="telephone">Telephone # *</label>
+          <input type="tel" id="telephone" name="telephone" required>
+        </div>
+        <div class="form-group">
+          <label for="other-phone">Other Phone #</label>
+          <input type="tel" id="other-phone" name="otherPhone">
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Position & Eligibility -->
+    <fieldset>
+      <legend>Position & Availability</legend>
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="position">Position(s) Applied For *</label>
+          <input type="text" id="position" name="position">
+        </div>
+        <div class="form-group">
+          <label for="date-available">Date Available *</label>
+          <input type="date" id="date-available" name="dateAvailable" required>
+        </div>
+        <div class="form-group">
+          <label for="salary-desired">Salary Desired</label>
+          <input type="text" id="salary-desired" name="salaryDesired">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Type of Employment Desired:</label>
+        <div class="inline-options">
+          <label class="checkbox-label"><input type="checkbox" name="empType" value="Full-Time"> Full-Time</label>
+          <label class="checkbox-label"><input type="checkbox" name="empType" value="Part-Time"> Part-Time</label>
+          <label class="checkbox-label"><input type="checkbox" name="empType" value="Temporary"> Temporary</label>
+          <label class="checkbox-label"><input type="checkbox" name="empType" value="Seasonal"> Seasonal</label>
+          <label class="checkbox-label"><input type="checkbox" name="empType" value="Educational Co-Op"> Educational Co-Op</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="referred-by">Referred By</label>
+        <input type="text" id="referred-by" name="referredBy">
+      </div>
+
+      <div class="form-group">
+        <label>Availability for Work (Specify hours available for each day):</label>
+        <div class="grid-4" style="margin-top: 0.5rem;">
+          <div class="form-group"><label for="mon">Mon</label><input type="text" id="mon" name="availMonday" placeholder="e.g. 8am-4pm"></div>
+          <div class="form-group"><label for="tue">Tue</label><input type="text" id="tue" name="availTuesday" placeholder="e.g. 8am-4pm"></div>
+          <div class="form-group"><label for="wed">Wed</label><input type="text" id="wed" name="availWednesday" placeholder="e.g. 8am-4pm"></div>
+          <div class="form-group"><label for="thu">Thu</label><input type="text" id="thu" name="availThursday" placeholder="e.g. 8am-4pm"></div>
+          <div class="form-group"><label for="fri">Fri</label><input type="text" id="fri" name="availFriday" placeholder="e.g. 8am-4pm"></div>
+          <div class="form-group"><label for="sat">Sat</label><input type="text" id="sat" name="availSaturday" placeholder="e.g. 9am-5pm"></div>
+          <div class="form-group"><label for="sun">Sun</label><input type="text" id="sun" name="availSunday" placeholder="e.g. 12pm-4pm"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="seasonal-notes">Please note if availability is seasonal:</label>
+        <input type="text" id="seasonal-notes" name="seasonalNotes">
+      </div>
+    </fieldset>
+
+    <!-- General Questions & Legal -->
+    <fieldset>
+      <legend>General Background & Eligibility</legend>
+      
+      <div class="form-group">
+        <label>Are you legally eligible for employment in this country?</label>
+        <div class="inline-options">
+          <label class="radio-label"><input type="radio" name="legallyEligible" value="Yes" required> Yes</label>
+          <label class="radio-label"><input type="radio" name="legallyEligible" value="No"> No</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>If you are under 18 and it is required, can you furnish a work permit?</label>
+        <div class="inline-options">
+          <label class="radio-label"><input type="radio" name="workPermit" value="Yes"> Yes</label>
+          <label class="radio-label"><input type="radio" name="workPermit" value="No"> No</label>
+          <label class="radio-label"><input type="radio" name="workPermit" value="N/A" checked> N/A (18+)</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Are you available to work overtime if required?</label>
+        <div class="inline-options">
+          <label class="radio-label"><input type="radio" name="overtime" value="Yes" required> Yes</label>
+          <label class="radio-label"><input type="radio" name="overtime" value="No"> No</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>If currently employed, may we contact your current employer?</label>
+        <div class="inline-options">
+          <label class="radio-label"><input type="radio" name="contactEmployer" value="Yes"> Yes</label>
+          <label class="radio-label"><input type="radio" name="contactEmployer" value="No"> No</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Have you applied with Mail Boxes Etc. or The UPS Store before?</label>
+        <div class="inline-options">
+          <label class="radio-label"><input type="radio" name="appliedBefore" value="Yes"> Yes</label>
+          <label class="radio-label"><input type="radio" name="appliedBefore" value="No" checked> No</label>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Have you been employed at Mail Boxes Etc. or The UPS Store before?</label>
+          <div class="inline-options">
+            <label class="radio-label"><input type="radio" name="employedBefore" value="Yes"> Yes</label>
+            <label class="radio-label"><input type="radio" name="employedBefore" value="No" checked> No</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="employed-details">If yes, when and at what location?</label>
+          <input type="text" id="employed-details" name="employedBeforeDetails">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Do you have any friends or family employed at this location?</label>
+        <div class="inline-options">
+          <label class="radio-label"><input type="radio" name="familyEmployed" value="Yes"> Yes</label>
+          <label class="radio-label"><input type="radio" name="familyEmployed" value="No" checked> No</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Have you been convicted of a crime in the last seven (7) years?</label>
+        <small style="color: var(--text-muted);">(Conviction will not necessarily be a disqualification for employment)</small>
+        <div class="inline-options">
+          <label class="radio-label"><input type="radio" name="convicted" value="Yes"> Yes</label>
+          <label class="radio-label"><input type="radio" name="convicted" value="No" checked> No</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="conviction-explanation">If yes, please explain:</label>
+        <textarea id="conviction-explanation" name="convictionExplanation"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Educational Background -->
+    <fieldset>
+      <legend>Educational Background</legend>
+      <small style="color: var(--text-muted); margin-bottom: 0.5rem;">List previous three (3) educational institutions attended, beginning with most recent.</small>
+      
+      <!-- School 1 -->
+      <div class="sub-card">
+        <h4>School 1 (Most Recent)</h4>
+        <div class="grid-2">
+          <div class="form-group"><label>School Name</label><input type="text" name="school1Name"></div>
+          <div class="form-group"><label>City, State</label><input type="text" name="school1Location"></div>
+        </div>
+        <div class="grid-2" style="margin-top: 0.5rem;">
+          <div class="form-group"><label>Degree / Diploma Earned</label><input type="text" name="school1Degree"></div>
+          <div class="form-group">
+            <label>Graduated?</label>
+            <div class="inline-options">
+              <label class="radio-label"><input type="radio" name="school1Grad" value="Yes"> Yes</label>
+              <label class="radio-label"><input type="radio" name="school1Grad" value="No"> No</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- School 2 -->
+      <div class="sub-card">
+        <h4>School 2</h4>
+        <div class="grid-2">
+          <div class="form-group"><label>School Name</label><input type="text" name="school2Name"></div>
+          <div class="form-group"><label>City, State</label><input type="text" name="school2Location"></div>
+        </div>
+        <div class="grid-2" style="margin-top: 0.5rem;">
+          <div class="form-group"><label>Degree / Diploma Earned</label><input type="text" name="school2Degree"></div>
+          <div class="form-group">
+            <label>Graduated?</label>
+            <div class="inline-options">
+              <label class="radio-label"><input type="radio" name="school2Grad" value="Yes"> Yes</label>
+              <label class="radio-label"><input type="radio" name="school2Grad" value="No"> No</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- School 3 -->
+      <div class="sub-card">
+        <h4>School 3</h4>
+        <div class="grid-2">
+          <div class="form-group"><label>School Name</label><input type="text" name="school3Name"></div>
+          <div class="form-group"><label>City, State</label><input type="text" name="school3Location"></div>
+        </div>
+        <div class="grid-2" style="margin-top: 0.5rem;">
+          <div class="form-group"><label>Degree / Diploma Earned</label><input type="text" name="school3Degree"></div>
+          <div class="form-group">
+            <label>Graduated?</label>
+            <div class="inline-options">
+              <label class="radio-label"><input type="radio" name="school3Grad" value="Yes"> Yes</label>
+              <label class="radio-label"><input type="radio" name="school3Grad" value="No"> No</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Skills -->
+    <fieldset>
+      <legend>Computer Skills</legend>
+      <div class="form-group">
+        <label for="computer-skills">Please list any current computer skills that relate to our business (Programs studied and level of use):</label>
+        <textarea id="computer-skills" name="computerSkills"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Employment Background -->
+    <fieldset>
+      <legend>Employment Background</legend>
+      <small style="color: var(--text-muted); margin-bottom: 0.5rem;">Provide information beginning with the most recent employer.</small>
+
+      <!-- Employer 1 -->
+      <div class="sub-card">
+        <h4>Employer 1 (Most Recent)</h4>
+        <div class="grid-2">
+          <div class="form-group"><label>Employer</label><input type="text" name="emp1Name"></div>
+          <div class="form-group"><label>Telephone</label><input type="tel" name="emp1Phone"></div>
+        </div>
+        <div class="form-group" style="margin-top: 0.5rem;"><label>Address</label><input type="text" name="emp1Address"></div>
+        <div class="grid-2" style="margin-top: 0.5rem;">
+          <div class="form-group"><label>Job Title</label><input type="text" name="emp1Title"></div>
+          <div class="form-group"><label>Immediate Supervisor & Title</label><input type="text" name="emp1Supervisor"></div>
+        </div>
+        <div class="grid-2" style="margin-top: 0.5rem;">
+          <div class="form-group"><label>Dates Employed (From - To)</label><input type="text" name="emp1Dates"></div>
+          <div class="form-group"><label>Hourly Rate / Salary (Starting & Final)</label><input type="text" name="emp1Salary"></div>
+        </div>
+        <div class="form-group" style="margin-top: 0.5rem;">
+          <label>Summarize Type of Work Performed & Responsibilities:</label>
+          <textarea name="emp1Work"></textarea>
+        </div>
+        <div class="grid-2" style="margin-top: 0.5rem;">
+          <div class="form-group"><label>Reason for Leaving</label><input type="text" name="emp1ReasonLeaving"></div>
+          <div class="form-group">
+            <label>May we contact for reference?</label>
+            <div class="inline-options">
+              <label class="radio-label"><input type="radio" name="emp1Contact" value="Yes"> Yes</label>
+              <label class="radio-label"><input type="radio" name="emp1Contact" value="No"> No</label>
+              <label class="radio-label"><input type="radio" name="emp1Contact" value="Later"> Later</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employer 2 -->
+      <div class="sub-card">
+        <h4>Employer 2</h4>
+        <div class="grid-2">
+          <div class="form-group"><label>Employer</label><input type="text" name="emp2Name"></div>
+          <div class="form-group"><label>Telephone</label><input type="tel" name="emp2Phone"></div>
+        </div>
+        <div class="form-group" style="margin-top: 0.5rem;"><label>Address</label><input type="text" name="emp2Address"></div>
+        <div class="grid-2" style="margin-top: 0.5rem;">
+          <div class="form-group"><label>Job Title</label><input type="text" name="emp2Title"></div>
+          <div class="form-group"><label>Immediate Supervisor & Title</label><input type="text" name="emp2Supervisor"></div>
+        </div>
+        <div class="grid-2" style="margin-top: 0.5rem;">
+          <div class="form-group"><label>Dates Employed (From - To)</label><input type="text" name="emp2Dates"></div>
+          <div class="form-group"><label>Hourly Rate / Salary (Starting & Final)</label><input type="text" name="emp2Salary"></div>
+        </div>
+        <div class="form-group" style="margin-top: 0.5rem;">
+          <label>Summarize Type of Work Performed & Responsibilities:</label>
+          <textarea name="emp2Work"></textarea>
+        </div>
+        <div class="grid-2" style="margin-top: 0.5rem;">
+          <div class="form-group"><label>Reason for Leaving</label><input type="text" name="emp2ReasonLeaving"></div>
+          <div class="form-group">
+            <label>May we contact for reference?</label>
+            <div class="inline-options">
+              <label class="radio-label"><input type="radio" name="emp2Contact" value="Yes"> Yes</label>
+              <label class="radio-label"><input type="radio" name="emp2Contact" value="No"> No</label>
+              <label class="radio-label"><input type="radio" name="emp2Contact" value="Later"> Later</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gaps in Employment -->
+      <div class="form-group">
+        <label for="employment-gaps">Comments including explanation of any gaps in employment:</label>
+        <textarea id="employment-gaps" name="employmentGaps"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- References -->
+    <fieldset>
+      <legend>References</legend>
+      <small style="color: var(--text-muted); margin-bottom: 0.5rem;">List 3 references (No relatives please).</small>
+      
+      <div class="sub-card">
+        <div class="grid-4">
+          <div class="form-group"><label>Name</label><input type="text" name="ref1Name"></div>
+          <div class="form-group"><label>Relationship</label><input type="text" name="ref1Rel"></div>
+          <div class="form-group"><label>Years Acquainted</label><input type="number" name="ref1Years"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" name="ref1Phone"></div>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div class="grid-4">
+          <div class="form-group"><label>Name</label><input type="text" name="ref2Name"></div>
+          <div class="form-group"><label>Relationship</label><input type="text" name="ref2Rel"></div>
+          <div class="form-group"><label>Years Acquainted</label><input type="number" name="ref2Years"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" name="ref2Phone"></div>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div class="grid-4">
+          <div class="form-group"><label>Name</label><input type="text" name="ref3Name"></div>
+          <div class="form-group"><label>Relationship</label><input type="text" name="ref3Rel"></div>
+          <div class="form-group"><label>Years Acquainted</label><input type="number" name="ref3Years"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" name="ref3Phone"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Questionnaire -->
+    <fieldset>
+      <legend>Candidate Questionnaire</legend>
+
+      <div class="form-group">
+        <label for="q1">If you won five million dollars and could do anything you wanted for work, what would it be?</label>
+        <textarea id="q1" name="qMillionDollars"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q2">What was the funniest thing that ever happened to you at work?</label>
+        <textarea id="q2" name="qFunniestMoment"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q3">What do you think is the most difficult part of sales/customer service work?</label>
+        <textarea id="q3" name="qDifficultSales"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q4">Imagine you have been on your feet and working hard all day. A customer you attempt to help is rude and impatient, what do you do?</label>
+        <textarea id="q4" name="qRudeCustomer"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q5">What was the best job you've ever had? Why did you like it so much?</label>
+        <textarea id="q5" name="qBestJob"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q6">What was your least favorite job? What did you NOT like about it?</label>
+        <textarea id="q6" name="qLeastJob"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q7">Who was the best supervisor or manager you've had? What characteristics made that person a good manager?</label>
+        <textarea id="q7" name="qBestManager"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q8">Think of the WORST supervisor or manager you've had. What characteristics made that person a POOR manager?</label>
+        <textarea id="q8" name="qWorstManager"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q9">What are your greatest strengths?</label>
+        <textarea id="q9" name="qStrengths"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q10">As your skills and abilities relate to your work experiences, what are the areas for improvement?</label>
+        <textarea id="q10" name="qAreasImprovement"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q11">What traits or characteristics do you most admire in co-workers?</label>
+        <textarea id="q11" name="qAdmireCoworkers"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q12">What traits or characteristics do you most DISLIKE in co-workers?</label>
+        <textarea id="q12" name="qDislikeCoworkers"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Certification & Signature -->
+    <fieldset>
+      <legend>Applicant Certification & Authorization</legend>
+
+      <div class="legal-notice">
+        I certify that all the information I have provided is true, complete and correct. I authorize The UPS Store to investigate all statements contained on this application. I understand that any misrepresentation or omission of facts called for is cause for immediate disqualification and/or if employed, immediate dismissal. Furthermore, I understand and agree that if employed, I am free to resign at any time, with or without cause and without prior notice, and the employer reserves the same rights to terminate my employment at any time, with or without prior notice, except as may be required by law. This application does not in any way constitute an agreement or contract for employment. I understand that if I am hired, I will be required to provide proof of identity and legal authority to work in the United States.
+      </div>
+
+      <div class="grid-2" style="margin-top: 1rem;">
+        <div class="form-group">
+          <label for="signature">Applicant's Signature (Type Full Legal Name) *</label>
+          <input type="text" id="signature" name="signature" required>
+        </div>
+        <div class="form-group">
+          <label for="sign-date">Date *</label>
+          <input type="date" id="sign-date" name="signatureDate" required>
+        </div>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="submit-btn">Submit Application</button>
+  </form>
+</div>
+
+</body>
+</html>
