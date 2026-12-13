@@ -235,7 +235,10 @@
     </div>
   </header>
 
-  <form action="https://formspree.io/f/meaqkzkv" method="POST">
+  <form id="application-form" action="https://formspree.io/f/meaqkzkv" method="POST">
+
+    <!-- Spam trap: hidden from people, bots fill it in. Formspree and the sheet both skip submissions that have it. -->
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
     <!-- Applicant Info -->
     <fieldset>
@@ -697,6 +700,41 @@
     <button type="submit" class="submit-btn">Submit Application</button>
   </form>
 </div>
+
+<script>
+  // Paste your Apps Script Web app URL here (it ends in /exec).
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycby5c2tI79tikGZWXPSXLdJXqUcc2p-IFKzo9reegwpATUA8HJTqdySiyBCK7Nh8ixo/exec';
+
+  const form = document.getElementById('application-form');
+  const submitBtn = form.querySelector('.submit-btn');
+  let sent = false;
+
+  form.addEventListener('submit', async (event) => {
+    if (sent) return;              // second pass: let the browser post to Formspree
+    event.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+
+    try {
+      if (!SHEET_URL.startsWith('PASTE')) {
+        // Copy to the Google Sheet first. no-cors: Apps Script doesn't send CORS
+        // headers, so we can't read the reply, but the row still gets written.
+        await fetch(SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams(new FormData(form))
+        });
+      }
+    } catch (err) {
+      // If the sheet copy fails, the application still goes to Formspree below.
+      console.error('Sheet copy failed:', err);
+    }
+
+    // Then submit normally to Formspree (email notice + Formspree's own copy).
+    sent = true;
+    form.submit();
+  });
+</script>
 
 </body>
 </html>
